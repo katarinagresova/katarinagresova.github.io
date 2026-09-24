@@ -21,35 +21,35 @@ layout: default
     {%- endcomment -%}
     <div class="hero__head">
       <div class="hero__id">
-      <p class="eyebrow reveal" style="--i:0">
+      <p class="eyebrow">
           <span class="eyebrow__dot" aria-hidden="true"></span>
           {{ site.hero.location }}
           <span class="eyebrow__sep" aria-hidden="true">/</span>
           <a href="{{ site.hero.affiliation_url }}">{{ site.hero.affiliation }}</a>
         </p>
 
-        <h1 class="hero__name reveal" style="--i:1">
+        <h1 class="hero__name">
           <span>Katarína</span>
           <span>Grešová</span>
         </h1>
       </div>
 
-      <div class="hero__portrait reveal" style="--i:2">
+      <div class="hero__portrait">
         <img src="{{ site.hero.photo | relative_url }}"
              alt="{{ site.hero.photo_alt }}"
              width="320" height="321" fetchpriority="high">
       </div>
     </div>
 
-    <p class="hero__tagline reveal" style="--i:2">
+    <p class="hero__tagline">
       <span class="mark">{{ site.tagline }}</span>
     </p>
 
-    <div class="hero__bio prose reveal" style="--i:3">
+    <div class="hero__bio prose">
       {{ content }}
     </div>
 
-    <div class="hero__links reveal" style="--i:4">
+    <div class="hero__links">
       {% include links.html %}
     </div>
 
@@ -68,7 +68,7 @@ layout: default
       order differs between desktop and phone on purpose — see §17.
     {%- endcomment -%}
     {%- if page.open_to %}
-    <p class="hero__note hero__note--loud reveal" style="--i:5">
+    <p class="hero__note hero__note--loud">
       <span class="hero__note-dot" aria-hidden="true"></span>
       <strong>{{ page.open_to }}</strong>
       {%- if page.open_to_where %} <span class="hero__note-where">{{ page.open_to_where }}</span>{% endif %}
@@ -79,65 +79,10 @@ layout: default
 </section>
 
 <!-- ===================================================================== -->
-<!--  What I bring to a team                                               -->
-<!-- ===================================================================== -->
-{%- comment -%}
-  The section the rest of the page exists to support, and the one that changed
-  when the goal did. It used to be _data/offer.yml — three services a research
-  group could book. The reader being written for now is someone hiring at a
-  bio, health or techbio company, so it is three things she does rather than
-  three things you can buy, and the services moved to section 05.
-
-  Each card still ends in a prior instance rather than a promise, so the block
-  reads as a record instead of an advertisement.
-{%- endcomment -%}
-<section class="section section--soft offer" id="bring">
-  <div class="wrap">
-    <h2 class="section__title">
-      <span class="section__label">
-        <span class="section__num" aria-hidden="true">01</span>
-        {{ page.bring_title }}
-      </span>
-      <a class="section__aside" href="#contact">
-        Start a conversation {% include icon.html name="arrow" %}</a>
-    </h2>
-
-    {%- if page.bring_intro %}
-    <p class="section__intro reveal">{{ page.bring_intro }}</p>
-    {%- endif %}
-
-    <ul class="offers" role="list">
-      {%- for item in site.data.bring %}
-      <li class="offer__card reveal" style="--i:{{ forloop.index }}">
-        <h3 class="offer__name">{{ item.name }}</h3>
-        <p class="offer__lede">{{ item.lede }}</p>
-        <p class="offer__detail">{{ item.detail }}</p>
-
-        {%- if item.proof %}
-        <p class="offer__proof">
-          {{ item.proof }}
-          {%- if item.proof_url %}
-          {%- if item.proof_url contains '://' %}
-          <a href="{{ item.proof_url }}" target="_blank" rel="noopener">
-            See it {% include icon.html name="arrow" %}</a>
-          {%- else %}
-          <a href="{{ item.proof_url | relative_url }}">
-            See it {% include icon.html name="arrow" %}</a>
-          {%- endif -%}
-          {%- endif %}
-        </p>
-        {%- endif %}
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
 <!--  By the numbers                                                       -->
 <!-- ===================================================================== -->
 {%- comment -%}
-  Evidence for the block above. Three of the four figures are counted from the
+  Evidence for the hero. Three of the four figures are counted from the
   data files rather than typed in, so they cannot go quietly stale; the two
   external ones (citations, stars) live in _data/proof.yml and carry the date
   they were last checked, which the strip prints.
@@ -162,29 +107,29 @@ layout: default
 
 <section class="stats" aria-label="By the numbers">
   <dl class="wrap stats__inner">
-    <div class="stat reveal" style="--i:1">
-      <dt class="stat__num mark">{{ taught | size }}</dt>
+    <div class="stat">
+      <dt class="stat__num">{{ taught | size }}</dt>
       <dd class="stat__label">
         courses and workshops taught,
         students supervised
       </dd>
     </div>
-    <div class="stat reveal" style="--i:2">
-      <dt class="stat__num mark">{{ site.data.proof.citations.total }}</dt>
+    <div class="stat">
+      <dt class="stat__num">{{ site.data.proof.citations.total }}</dt>
       <dd class="stat__label">
         citations across {{ site.data.publications | size }} papers,
         {{ first_author | size }} of them mine to lead
       </dd>
     </div>
-    <div class="stat reveal" style="--i:3">
-      <dt class="stat__num mark">{{ site.data.proof.benchmarks.stars }}</dt>
+    <div class="stat">
+      <dt class="stat__num">{{ site.data.proof.benchmarks.stars }}</dt>
       <dd class="stat__label">
         stars on the benchmark suite,
         cited {{ site.data.proof.benchmarks.citations }} times
       </dd>
     </div>
-    <div class="stat reveal" style="--i:4">
-      <dt class="stat__num mark">4</dt>
+    <div class="stat">
+      <dt class="stat__num">4</dt>
       <dd class="stat__label">
         companies whose production software
         I helped ship
@@ -210,7 +155,7 @@ layout: default
   <div class="wrap">
     <h2 class="section__title">
       <span class="section__label">
-        <span class="section__num" aria-hidden="true">02</span>
+        <span class="section__num" aria-hidden="true">01</span>
         Things I build
       </span>
       <a class="section__aside" href="{{ '/building/' | relative_url }}">
@@ -224,7 +169,7 @@ layout: default
     {%- endcomment -%}
     {%- assign n_bench = site.data.work | where: "kind", "benchmark" | size -%}
     {%- assign n_prod = site.data.work | where: "kind", "production" | size -%}
-    <p class="section__intro reveal">
+    <p class="section__intro">
       Everything here was used by somebody who isn't me — that is the only rule
       for getting on the list. Of the {{ site.data.work | size }},
       {{ n_bench }} began as a complaint about an evaluation and {{ n_prod }}
@@ -235,7 +180,7 @@ layout: default
     {%- assign featured_work = site.data.work | where: "featured", true -%}
     <ul class="cards" role="list">
       {%- for project in featured_work -%}
-      <li class="card reveal" style="--i:{{ forloop.index }}">
+      <li class="card">
         {%- assign primary = project.links | first -%}
         <a class="card__link"
            {%- if primary %} href="{{ primary.url }}" target="_blank" rel="noopener"
@@ -265,23 +210,22 @@ layout: default
 <!--  Teaching                                                             -->
 <!-- ===================================================================== -->
 {%- comment -%}
-  Teaching is no longer the first thing on offer, but it is the evidence for
-  the third card in section 01 — the one claiming she can explain things to
-  people who are not in her field. So it stays high, and the intro now says
-  what it is doing here.
+  Teaching is no longer the first thing on offer, but it is the evidence that
+  she can explain things to people who are not in her field. So it stays
+  high, and the intro now says what it is doing here.
 {%- endcomment -%}
 <section class="section section--soft" id="teaching">
   <div class="wrap">
     <h2 class="section__title">
       <span class="section__label">
-        <span class="section__num" aria-hidden="true">03</span>
+        <span class="section__num" aria-hidden="true">02</span>
         Teaching
       </span>
       <a class="section__aside" href="{{ '/teaching/' | relative_url }}">
         Everything I've taught {% include icon.html name="arrow" %}</a>
     </h2>
 
-    <p class="section__intro reveal">
+    <p class="section__intro">
       I teach in both directions — computation to biologists, biology to
       computer scientists — in university practicals, conference tutorials, a
       three-day deep learning course, and material anyone can work through on
@@ -292,7 +236,7 @@ layout: default
     {%- assign featured_teaching = site.data.teaching | where: "featured", true -%}
     <ul class="cards" role="list">
       {%- for item in featured_teaching -%}
-      <li class="card reveal" style="--i:{{ forloop.index }}">
+      <li class="card">
         {%- assign primary = item.links | first -%}
         <a class="card__link"
            {%- if primary %} href="{{ primary.url }}" target="_blank" rel="noopener"
@@ -317,7 +261,7 @@ layout: default
   <div class="wrap">
     <h2 class="section__title">
       <span class="section__label">
-        <span class="section__num" aria-hidden="true">04</span>
+        <span class="section__num" aria-hidden="true">03</span>
         Selected publications
       </span>
       <a class="section__aside" href="{{ '/publications/' | relative_url }}">
@@ -327,7 +271,7 @@ layout: default
     <ol class="pubs" role="list">
       {%- for pub in site.data.publications -%}
       {%- if pub.selected -%}
-      <li class="pub reveal" style="--i:{{ forloop.index }}">
+      <li class="pub">
         <span class="pub__year">{{ pub.year }}</span>
         <div class="pub__body">
           <h3 class="pub__title">
@@ -350,57 +294,6 @@ layout: default
       {%- endif -%}
       {%- endfor -%}
     </ol>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
-<!--  Also available for — the consulting, kept but compact                -->
-<!-- ===================================================================== -->
-{%- comment -%}
-  What used to be section 01. The services are real and a research group that
-  lands here should still find them, but they no longer open the page: in the
-  hero they made her read as someone with a practice to protect rather than a
-  job to take, which is the opposite of what the site is now for.
-
-  Rendered from the same _data/offer.yml, but only the name, the one-line
-  promise and the evidence for it — the long-form `detail` stays in the data
-  file. Each door's link lands on a different evidence page (teaching,
-  building, publications), so a reader who doubts one of the three claims can
-  go and check that one.
-{%- endcomment -%}
-<section class="section section--soft" id="offer">
-  <div class="wrap">
-    <h2 class="section__title">
-      <span class="section__label">
-        <span class="section__num" aria-hidden="true">05</span>
-        {{ page.offer_title }}
-      </span>
-    </h2>
-
-    {%- if page.offer_intro %}
-    <p class="section__intro reveal">{{ page.offer_intro }}</p>
-    {%- endif %}
-
-    <ul class="alsos" role="list">
-      {%- for item in site.data.offer %}
-      <li class="also reveal" style="--i:{{ forloop.index }}">
-        <h3 class="also__name">{{ item.name }}</h3>
-        <p class="also__lede">{{ item.lede }}</p>
-        {%- if item.proof %}
-        <p class="also__proof">{{ item.proof }}</p>
-        {%- endif %}
-        {%- if item.proof_url %}
-        {%- if item.proof_url contains '://' %}
-        <a class="also__link" href="{{ item.proof_url }}" target="_blank" rel="noopener">
-          See it {% include icon.html name="arrow" %}</a>
-        {%- else %}
-        <a class="also__link" href="{{ item.proof_url | relative_url }}">
-          See it {% include icon.html name="arrow" %}</a>
-        {%- endif -%}
-        {%- endif %}
-      </li>
-      {%- endfor %}
-    </ul>
   </div>
 </section>
 

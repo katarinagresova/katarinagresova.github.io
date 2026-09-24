@@ -10,18 +10,8 @@
       <span class="nav__mark-name" aria-hidden="true">{{ site.author.name }}</span>
     </a>
 
-    <nav class="nav__links" aria-label="Primary">
-      {%- comment -%}
-        "What I bring" is an anchor on the landing page rather than a page of
-        its own, so it is marked current by the scroll-spy like the other #
-        links. It leads because it is the only item a visitor can act on.
-
-        It used to read "Work with me" and point at /#offer, back when the
-        page was selling services. The anchor moved with the section: /#offer
-        still exists and still holds the consulting, but it is now section 05
-        rather than the first thing anyone reads.
-      {%- endcomment -%}
-      {%- assign nav_items = "/#bring,What I bring|/research/,Research|/building/,Building|/teaching/,Teaching|/publications/,Publications|/cv/,CV" | split: "|" -%}
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      {%- assign nav_items = "/research/,Research|/building/,Building|/teaching/,Teaching|/publications/,Publications|/cv/,CV" | split: "|" -%}
       {%- for item in nav_items -%}
         {%- assign parts = item | split: "," -%}
         {%- assign href = parts[0] -%}
@@ -34,6 +24,13 @@
             aria-label="Switch between light and dark theme">
       <span class="theme-toggle__sun">{% include icon.html name="sun" %}</span>
       <span class="theme-toggle__moon">{% include icon.html name="moon" %}</span>
+    </button>
+
+    {%- comment -%} Only shown on a phone; main.js opens and closes it. {%- endcomment %}
+    <button class="nav__toggle" type="button" data-nav-toggle
+            aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+      <span class="nav__toggle-open">{% include icon.html name="menu" %}</span>
+      <span class="nav__toggle-close">{% include icon.html name="close" %}</span>
     </button>
   </div>
 

@@ -16,7 +16,8 @@
 
 {%- comment -%}
   Applies the saved theme before first paint so the page never flashes white.
-  Must stay inline and stay in <head>.
+  Must stay inline and stay in <head>. The `js` class lets the phone menu
+  collapse behind its button only when there is a script to open it again.
 {%- endcomment -%}
 <script>
   (function () {

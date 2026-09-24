@@ -1,7 +1,7 @@
-/* Four small behaviours: the theme toggle, fading sections in as you reach
-   them, the reading-progress hairline, and highlighting the nav link for
-   whichever section you're looking at. Nothing on the page depends on any
-   of them. */
+/* Small behaviours: the theme toggle, the phone menu, the reading-progress
+   hairline, and highlighting the nav link for whichever section you're
+   looking at.
+   Nothing on the page depends on any of them. */
 
 (function () {
   'use strict';
@@ -24,29 +24,38 @@
     });
   }
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* --- Phone menu ------------------------------------------------------- */
 
-  /* --- Reveal on scroll -------------------------------------------------- */
+  var nav = document.querySelector('.nav');
+  var menuButton = document.querySelector('[data-nav-toggle]');
 
-  var revealables = document.querySelectorAll('.section .reveal');
+  if (nav && menuButton) {
+    var setMenu = function (open) {
+      nav.classList.toggle('nav--open', open);
+      menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
 
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealables.forEach(function (el) { el.classList.add('is-visible'); });
-  } else {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
-
-    revealables.forEach(function (el) { observer.observe(el); });
+    menuButton.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('nav--open'));
+    });
+    // Following a link, pressing Escape or tapping outside all put it away.
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('.nav__links a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('nav--open')) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target)) setMenu(false);
+    });
   }
 
   /* --- Hairline under the nav once the page scrolls ---------------------- */
 
-  var nav = document.querySelector('.nav');
   if (nav && 'IntersectionObserver' in window) {
     var sentinel = document.createElement('div');
     sentinel.setAttribute('aria-hidden', 'true');
