@@ -1225,24 +1225,23 @@ a {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem 1.5rem;
-  padding-block: clamp(2.25rem, 5vw, 3rem);
+  padding-block: clamp(2.25rem, 5vw, 3rem) 1.5rem;
 }
 
 .stat__num {
   font-family: var(--display);
-  font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+  font-size: clamp(2.8rem, 6.5vw, 4.2rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -.04em;
 }
 
+/* Set in the body face at close to body size: these lines are what make the
+   numbers mean anything, so they have to be readable at a glance. */
 .stat__label {
-  margin: .7rem 0 0;
-  font-family: var(--mono);
-  font-size: .7rem;
-  font-weight: 500;
-  line-height: 1.65;
-  letter-spacing: .04em;
+  margin: .8rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 
@@ -1260,15 +1259,14 @@ a {
 
 .upcoming__inner {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .75rem 2.25rem;
-  padding-block: 1.15rem;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-block: clamp(1.75rem, 4vw, 2.5rem);
 }
 
 .upcoming__label {
   font-family: var(--mono);
-  font-size: .7rem;
+  font-size: .8rem;
   font-weight: 500;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -1282,7 +1280,10 @@ a {
 .upcoming__list {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: .55rem 1.25rem;
+  /* The date is set smaller than the title, so align the two on their first
+     line of text rather than on the tops of their boxes. */
+  align-items: baseline;
+  gap: .8rem 2rem;
   min-width: 0;
 }
 
@@ -1290,13 +1291,13 @@ a {
 
 .upcoming__when {
   font-family: var(--mono);
-  font-size: .74rem;
+  font-size: .88rem;
   letter-spacing: .04em;
   color: var(--ink-soft);
   white-space: nowrap;
 }
 
-.upcoming__what { font-size: .92rem; }
+.upcoming__what { font-size: 1.08rem; }
 .upcoming__where { color: var(--ink-soft); }
 
 /* Same hairline underline as the eyebrow links, so an event that has a page
@@ -1315,7 +1316,7 @@ a {
   margin-block: 0;
   padding-bottom: clamp(1.25rem, 3vw, 1.75rem);
   font-family: var(--mono);
-  font-size: .68rem;
+  font-size: .75rem;
   letter-spacing: .04em;
   color: var(--ink-soft);
   opacity: .75;
@@ -1390,7 +1391,6 @@ a {
     gap: 0;
   }
   .work__when { padding-top: 0; margin-bottom: .4rem; }
-  .upcoming__inner { flex-direction: column; gap: .7rem; }
   /* The date column crowds the title on a phone, so each event goes back to
      being one flex row that can wrap onto a second line. */
   .upcoming__list { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
