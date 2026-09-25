@@ -15,12 +15,6 @@
 #   until: ISO date, the last day it should show. Required.
 #   url:   optional; makes the entry clickable.
 
-- what: "Giving a talk, online"
-  where: "BioGeMT Symposium, Valletta"
-  when: "25 September 2026"
-  until: 2026-09-25
-  url: "https://www.um.edu.mt/events/biogemtsymposium/"
-
 - what: "Presenting a poster"
   where: "Helmholtz Codes!, Dresden"
   when: "4 – 6 November 2026"

@@ -141,6 +141,19 @@
 
 # --- Talks and outreach ----------------------------------------------------
 
+- name: "Genomic Benchmarks QC: Quality‑curated genomic benchmarks for fair and reproducible ML evaluation"
+  kind: talk
+  when: "2026"
+  where: "Invited talk, BioGeMT Symposium, Valletta (online)"
+  blurb: >-
+    An invited walkthrough of the same quality-control work, delivered online
+    to the BioGeMT community in Malta, where the miRBench project was based.
+  links:
+    - label: "Symposium"
+      url: "https://www.um.edu.mt/events/biogemtsymposium/"
+    - label: "The tool, now genomic-benchmarks-qc"
+      url: "https://genomic-benchmarks.github.io/genomic-benchmarks-qc/"
+
 - name: "GenBenchQC: automated quality control of genomic sequence benchmarks reveals widespread biases in deep learning datasets"
   kind: talk
   when: "2026"
