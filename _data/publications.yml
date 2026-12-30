@@ -18,10 +18,17 @@
 #                           like. On its own, without first_author, it prints a
 #                           quieter chip and is not counted.
 
+- title: "Argonaute 1 associates with nucleolar snoRNP machinery and regulates pre-rRNA levels and cell growth"
+  authors: "Rucha Y. Hebalkar, Nils Schumann, Andriy S. Yatsenko, Rui João Loureiro, Katarína Grešová, Steffen Guenzel, Panagiotis Alexiou, Markus Seiler, Janusz M. Bujnicki, Halyna R. Shcherbata"
+  venue: "bioRxiv"
+  year: 2026
+  note: "Preprint"
+  url: "https://doi.org/10.64898/2026.10.19.759891"
+
 - title: "miRBind2 enables sequence-only prediction of miRNA binding and transcript repression"
   authors: "David Čechák, Dimosthenis Tzimotoudis, Stephanie Sammut, Katarína Grešová, Eva Maršálková, David Farrugia, Panagiotis Alexiou"
   venue: "Bioinformatics"
-  volume: "42(Supplement_2)"
+  volume: "42(Supplement_2), btag410"
   year: 2026
   url: "https://academic.oup.com/bioinformatics/article/42/Supplement_2/btag410/8767265"
 

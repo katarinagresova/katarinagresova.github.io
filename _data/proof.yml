@@ -9,14 +9,14 @@
 # one piece of work with adoption worth quoting; the smaller packages are not,
 # and quoting them would only invite the comparison.
 
-as_of: "September 2026"
+as_of: "December 2026"
 
 citations:
-  total: 316
-  h_index: 8
+  total: 421
+  h_index: 10
 
 benchmarks:
-  stars: 182
+  stars: 185
   forks: 24
-  citations: 175
+  citations: 215
   url: "https://github.com/ML-Bioinfo-CEITEC/genomic_benchmarks"

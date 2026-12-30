@@ -28,10 +28,15 @@
     each check a pass / warning / fail flag, a report you can read and a CSV you
     can drop into CI. It is the general form of the problem behind everything
     else in this section: rather than curate one more clean dataset, check the
-    one you already have. I designed it, wrote it and maintain it.
+    one you already have. I designed it, wrote it and maintain it; version 1.0
+    came out in August 2026. I have since run it over 93 published benchmark
+    datasets from seven collections, and the audit is public — browsable
+    dataset by dataset, with every report the tool wrote.
   links:
     - label: "Docs"
       url: "https://genomic-benchmarks.github.io/genomic-benchmarks-qc/"
+    - label: "Audit of 93 datasets"
+      url: "https://genomic-benchmarks.github.io/genomic-benchmarks-audit/"
     - label: "Code"
       url: "https://github.com/genomic-benchmarks/genomic-benchmarks-qc"
     - label: "pip install genomic-benchmarks-qc"
@@ -217,10 +222,11 @@
     nanopore reads through to which RNA isoform each cell type switches to as
     the animal ages, which is a question short reads cannot answer at all.
     Written as a workflow so the figures can be regenerated from the raw data
-    by someone who was not in the room.
+    by someone who was not in the room; the code goes public with the paper.
+  # No code link while the repository is private (December 2026). It becomes
+  # public when the paper is published: put "Code" back first in the list then,
+  # pointing at https://github.com/maragkakislab/wf-sc-ont-mouse-brain
   links:
-    - label: "Code"
-      url: "https://github.com/maragkakislab/wf-sc-ont-mouse-brain"
     - label: "Preprint"
       url: "https://doi.org/10.1101/2025.06.05.658133"
   tags: [snakemake, long reads, single cell]

@@ -7,6 +7,11 @@
 
 # --- Courses and workshops -------------------------------------------------
 
+- name: "AI for Science"
+  kind: course
+  when: "2026"
+  where: "Slovak Academy of Sciences"
+
 - name: "Deep Learning for Genomics"
   kind: course
   when: "2024"
@@ -93,6 +98,10 @@
       url: "https://github.com/katarinagresova/biology-crash-course"
 
 # --- Supervision -----------------------------------------------------------
+#
+# `people:` is how many students an entry covers, and defaults to 1. The
+# numbers band and the printed CV count students, not entries, so an entry for
+# three interns has to say so or it is counted as one.
 
 - name: "Master's thesis supervision"
   kind: supervision
@@ -114,6 +123,7 @@
 
 - name: "Bachelor internships"
   kind: supervision
+  people: 3
   when: "2023 – 2024"
   where: "University of Malta"
   blurb: >-
@@ -121,6 +131,23 @@
     which is to say, on the reason the miRBench project existed at all.
 
 # --- Organised -------------------------------------------------------------
+
+- name: "Benchmarking and interpreting RNA foundation models"
+  kind: organised
+  when: "2026"
+  where: "Project lead, 5th BioHackathon Germany (de.NBI / ELIXIR-DE), Göttingen"
+  blurb: >-
+    Led a five-day hackathon project that asked two questions of RNA
+    foundation models: is the benchmark measuring what we think, and what did
+    the model actually learn? The work ran in three strands — dataset recipes
+    for RNA tasks, model adapters, and diagnostics of what the embeddings
+    encode — all built on the Genomic Benchmarks tools, so that the results
+    outlive the week.
+  links:
+    - label: "Project repository"
+      url: "https://github.com/genomic-benchmarks/biohackathon-germany-2026-rna-fm"
+    - label: "BioHackathon Germany"
+      url: "https://www.denbi.de/de-nbi-events/2051-5th-biohackathon-germany"
 
 - name: "Hackathons on miRNA binding and Genomic Benchmarks"
   kind: organised
@@ -140,6 +167,14 @@
     bringing the structure-search and the sequence-model people into one room.
 
 # --- Talks and outreach ----------------------------------------------------
+
+- name: "RiboVerse: Integrative modeling of translation regulation for enhanced RNA therapeutic design"
+  kind: talk
+  when: "2026"
+  where: "Poster, Helmholtz Codes!, Dresden"
+  links:
+    - label: "Conference"
+      url: "https://events.hifis.net/event/3727/"
 
 - name: "Genomic Benchmarks QC: Quality‑curated genomic benchmarks for fair and reproducible ML evaluation"
   kind: talk

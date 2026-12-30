@@ -69,7 +69,10 @@ in every author list — no manual `<strong>` tags.
 
 Two of the four figures under the hero are counted from the data files at
 build time, not typed in — papers from `_data/publications.yml`, teaching from
-`_data/teaching.yml`. Adding an entry anywhere updates the band.
+`_data/teaching.yml`. Adding an entry anywhere updates the band. The teaching
+figure counts students, not entries: a supervision entry covering several
+people says so with `people:` (it defaults to 1), and the printed CV's
+supervision line reads the same field.
 
 The other two cannot be counted from this repo: the citation total and the star
 count on the benchmark suite. They live in `_data/proof.yml` with the date they
@@ -171,9 +174,13 @@ updates both.
 print. Do not go back to truncating `blurb:` — it left entries ending
 mid-sentence on an ellipsis, which reads as unfinished rather than as brief.
 
-To rebuild it, with the site running locally:
+To rebuild it, serve the site in **production** mode — a plain `jekyll serve`
+replaces `site.url` with `http://localhost:4000`, and the PDF then prints that
+as your web address in the header and the footer:
 
 ```bash
+JEKYLL_ENV=production bundle exec jekyll serve
+# then, in a second shell:
 node -e "const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('http://127.0.0.1:4000/cv/print/',{waitUntil:'networkidle'});await p.emulateMedia({media:'print',colorScheme:'light'});await p.pdf({path:'assets/katarina-gresova-cv.pdf',format:'A4',printBackground:true,margin:{top:'12mm',bottom:'12mm',left:'13mm',right:'13mm'}});await b.close()})()"
 ```
 

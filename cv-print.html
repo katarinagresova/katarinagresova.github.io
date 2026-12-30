@@ -33,6 +33,21 @@ sitemap: false
 {%- assign courses = site.data.teaching | where: "kind", "course" -%}
 {%- assign materials = site.data.teaching | where: "kind", "material" -%}
 {%- assign supervision = site.data.teaching | where: "kind", "supervision" -%}
+{%- assign supervised = 0 -%}
+{%- for s in supervision -%}
+  {%- assign n = s.people | default: 1 -%}
+  {%- assign supervised = supervised | plus: n -%}
+{%- endfor -%}
+{%- assign talks = site.data.teaching | where: "kind", "talk" -%}
+{%- assign talk_years = talks | map: "when" | sort -%}
+
+{%- comment -%}
+  The availability sentence is the hero's, read from index.md, so the PDF and
+  the landing page cannot say different things. They used to: this summary
+  went on offering "teaching, consulting and advisory work" for weeks after
+  the site had started asking for a job.
+{%- endcomment -%}
+{%- assign home = site.pages | where: "url", "/" | first -%}
 
 <article class="cv">
 
@@ -47,8 +62,8 @@ sitemap: false
     <p class="cv__summary">
       Machine learning for RNA regulation — sequence models, the interpretability
       that makes them arguable, and the benchmarks that decide whether any of it
-      is real. Seven years of production software engineering before the
-      doctorate. Available for teaching, consulting and advisory work.
+      is real. Shipped production software at four companies, Oracle and Tieto
+      among them. {{ home.open_to }} {{ home.open_to_where }}
     </p>
   </header>
 
@@ -156,15 +171,14 @@ sitemap: false
       <span class="when">2023 – present</span>
       <div class="what">
         <p class="role">Supervision
-          <span class="org">{{ supervision | size }} master's students and bachelor interns; hackathons and workshops organised</span></p>
+          <span class="org">{{ supervised }} master's and bachelor students; hackathons and workshops organised</span></p>
       </div>
     </div>
-    {%- assign talks = site.data.teaching | where: "kind", "talk" -%}
     <div class="row">
-      <span class="when">2021 – 2026</span>
+      <span class="when">{{ talk_years | first }} – {{ talk_years | last }}</span>
       <div class="what">
         <p class="role">Talks and posters
-          <span class="org">ECCB, the Microsymposium on RNA Biology, ENBIK (top-five poster) and departmental seminars — {{ talks | size }} in total</span></p>
+          <span class="org">selected talks at the EMBO | EMBL Symposium on AI and biology and at RECOMB-Seq 2026; invited at the BioGeMT Symposium; posters at ECCB and ENBIK (top five) — {{ talks | size }} in total</span></p>
       </div>
     </div>
   </section>

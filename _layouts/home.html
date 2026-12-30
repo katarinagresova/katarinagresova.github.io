@@ -95,7 +95,10 @@ layout: default
   careful reader discounts the whole page. Counting the companies says the
   same thing and is unarguable.
 
-  `taught` is the same set of kinds the CV's teaching section pulls.
+  `taught` is the same set of kinds the CV's teaching section pulls. Each
+  entry counts once, except that a supervision entry counts its `people:` —
+  the label says "students supervised", and one entry for three interns is
+  three students.
 {%- endcomment -%}
 {%- assign first_author = site.data.publications | where: "first_author", true -%}
 {%- assign taught = "" | split: "" -%}
@@ -104,11 +107,16 @@ layout: default
   {%- assign matched = site.data.teaching | where: "kind", kind -%}
   {%- assign taught = taught | concat: matched -%}
 {%- endfor -%}
+{%- assign taught_count = 0 -%}
+{%- for item in taught -%}
+  {%- assign n = item.people | default: 1 -%}
+  {%- assign taught_count = taught_count | plus: n -%}
+{%- endfor -%}
 
 <section class="stats" aria-label="By the numbers">
   <dl class="wrap stats__inner">
     <div class="stat">
-      <dt class="stat__num">{{ taught | size }}</dt>
+      <dt class="stat__num">{{ taught_count }}</dt>
       <dd class="stat__label">
         courses and workshops taught,
         students supervised
